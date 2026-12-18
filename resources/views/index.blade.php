@@ -1,18 +1,430 @@
 @extends('templates.base::layouts.master')
 
-@section('content')
-
-    <div class="edit" data-layout-container field="content" rel="content">
-        <module type="layouts" template="header/skin-37"/>
-        <module type="layouts" template="content/skin-85"/>
-        <module type="layouts" template="team/skin-21"/>
-        <module type="layouts" template="misc/skin-16"/>
-        <module type="layouts" template="content/skin-86"/>
-        <module type="layouts" template="price_lists/skin-13"/>
-        <module type="layouts" template="contacts/skin-21"/>
-        <module type="layouts" template="contacts/skin-20"/>
-     </div>
+@section('head')
+<style>
+    body.Beauty .navigation-holder,
+    body.Beauty #footer-layout,
+    body.Beauty .mw-powered-by {
+        display: none !important;
+    }
+    .darlla {
+        background: #fff;
+        color: #2b2b2b;
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    .darlla h1,
+    .darlla h2,
+    .darlla h3,
+    .darlla p,
+    .darlla a,
+    .darlla li,
+    .darlla label,
+    .darlla button {
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    .darlla h1,
+    .darlla h2,
+    .darlla h3 {
+        color: #222;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+    .darlla a { text-decoration: none; }
+    .darlla-header {
+        background: #fff;
+        border-bottom: 1px solid #f3f3f3;
+    }
+    .darlla-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 78px;
+    }
+    .darlla-wordmark {
+        color: #222;
+        font-weight: 700;
+        font-size: 18px;
+    }
+    .darlla-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .darlla-nav a { color: #333; font-size: 15px; }
+    .darlla-phone { color: #888; font-size: 14px; white-space: nowrap; }
+    .darlla-btn {
+        display: inline-block;
+        background: #ee5a86;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        padding: 12px 22px;
+        font-weight: 600;
+    }
+    .darlla-btn:hover { background: #d44772; color: #fff; }
+    .darlla-btn-line {
+        background: #fff;
+        color: #333;
+        border: 1px solid #ddd;
+        border-radius: 999px;
+        padding: 10px 28px;
+    }
+    .darlla-hero { padding: 64px 0 36px; }
+    .darlla-hero h1 { font-size: 40px; line-height: 1.2; margin-bottom: 12px; }
+    .darlla-hero p { color: #8a8a8a; max-width: 420px; margin-bottom: 22px; }
+    .darlla-hero img {
+        width: 100%;
+        max-height: 520px;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+    }
+    .darlla-treat { padding: 28px 0 64px; }
+    .darlla-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        display: block;
+    }
+    .darlla-card h3 { font-size: 16px; margin: 12px 0 6px; }
+    .darlla-card p { color: #8a8a8a; font-size: 14px; line-height: 1.55; }
+    .darlla-price { text-align: center; margin-top: 28px; }
+    .darlla-band {
+        background: #fbf7f0;
+        padding: 72px 0;
+        text-align: center;
+    }
+    .darlla-band p {
+        max-width: 760px;
+        margin: 0 auto;
+        color: #666;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+    .darlla-collage {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 12px;
+        padding: 28px 0 10px;
+    }
+    .darlla-collage img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .darlla-stack { display: grid; gap: 12px; }
+    .darlla-block { padding: 72px 0; }
+    .darlla-block h2 { text-align: center; font-size: 32px; margin-bottom: 8px; }
+    .darlla-lead { text-align: center; color: #8a8a8a; margin-bottom: 28px; }
+    .darlla-offer {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 22px;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #f0f0f0;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    .darlla-offer img { width: 100%; height: 140px; object-fit: cover; display: block; }
+    .darlla-offer h3 { font-size: 20px; margin-bottom: 8px; }
+    .darlla-offer p, .darlla-quote p, .darlla-list { color: #777; line-height: 1.6; }
+    .darlla-person { font-weight: 700; margin: 8px 0 0; }
+    .darlla-team { text-align: center; }
+    .darlla-team img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 999px;
+        display: block;
+        margin: 0 auto 12px;
+    }
+    .darlla-team h3 { font-size: 16px; margin: 0; }
+    .darlla-team p { color: #999; font-size: 13px; }
+    .darlla-list { max-width: 720px; margin: 28px auto 0; }
+    .darlla-quote {
+        max-width: 760px;
+        margin: 0 auto 28px;
+        text-align: center;
+    }
+    .darlla-book {
+        position: relative;
+        min-height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        overflow: hidden;
+    }
+    .darlla-book img.darlla-book-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .darlla-book-card {
+        position: relative;
+        background: rgba(20, 20, 20, 0.55);
+        padding: 32px 28px;
+        width: min(420px, 92%);
+        text-align: center;
+    }
+    .darlla-book h2, .darlla-book p { color: #fff; }
+    .darlla-book h2 { font-size: 28px; }
+    .darlla-book input {
+        width: 100%;
+        border: 0;
+        border-radius: 4px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+    }
+    .darlla-contact { padding: 64px 0 36px; }
+    .darlla-contact h2 { font-size: 28px; margin-bottom: 12px; }
+    .darlla-contact p, .darlla-contact a { color: #555; display: block; margin-bottom: 6px; }
+    .darlla-social { padding-bottom: 48px; }
+    .darlla-social p { color: #666; }
+    .darlla-social-links { display: flex; gap: 10px; margin-top: 12px; }
+    .darlla-social-links a {
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        background: #ee5a86;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+    .darlla-fine {
+        background: #111;
+        color: #ddd;
+        text-align: center;
+        padding: 18px 12px;
+        font-size: 13px;
+    }
+    @media (max-width: 991px) {
+        .darlla-bar, .darlla-offer, .darlla-collage { display: block; }
+        .darlla-hero h1 { font-size: 30px; }
+        .darlla-nav, .darlla-phone { margin-top: 10px; }
+        .darlla-collage img, .darlla-offer { margin-top: 12px; }
+    }
+</style>
 @endsection
 
+@section('content')
 
+    <div class="darlla" id="top">
+        <header class="darlla-header">
+            <div class="container darlla-bar">
+                <a class="darlla-wordmark" href="#top">Cosmetic beauty Clinic "Darlla"</a>
+                <nav aria-label="Primary">
+                    <ul class="darlla-nav">
+                        <li><a href="#top">Home</a></li>
+                        <li><a href="#procedures">Procedures</a></li>
+                        <li><a href="#salon">Salon</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#clients">Clients</a></li>
+                        <li><a href="#contacts">Contacts</a></li>
+                    </ul>
+                </nav>
+                <a class="darlla-phone" href="#contacts">+12 345 6789</a>
+            </div>
+        </header>
 
+        <section class="darlla-hero">
+            <div class="container">
+                <div class="row align-items-center gy-4">
+                    <div class="col-lg-6">
+                        <h1>Cosmetic beauty Clinic "Darlla"</h1>
+                        <p>Beauty is our mision and we will help you achieve the desired</p>
+                        <a class="darlla-btn" href="#book">Book a Consultation</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img src="{{ template_asset('img/clinic/hero.jpg') }}" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="darlla-treat" id="procedures">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-md-4">
+                        <article class="darlla-card">
+                            <img src="{{ template_asset('img/clinic/treat-1.jpg') }}" alt="">
+                            <h3>Dermal Filler Treatments</h3>
+                            <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="darlla-card">
+                            <img src="{{ template_asset('img/clinic/treat-2.jpg') }}" alt="">
+                            <h3>Dermal Filler Treatments</h3>
+                            <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="darlla-card">
+                            <img src="{{ template_asset('img/clinic/treat-3.jpg') }}" alt="">
+                            <h3>Dermal Filler Treatments</h3>
+                            <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="darlla-card">
+                            <img src="{{ template_asset('img/clinic/treat-4.jpg') }}" alt="">
+                            <h3>Dermal Filler Treatments</h3>
+                            <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="darlla-card">
+                            <img src="{{ template_asset('img/clinic/treat-5.jpg') }}" alt="">
+                            <h3>Dermal Filler Treatments</h3>
+                            <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="darlla-card">
+                            <img src="{{ template_asset('img/clinic/treat-6.jpg') }}" alt="">
+                            <h3>Dermal Filler Treatments</h3>
+                            <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
+                        </article>
+                    </div>
+                </div>
+                <div class="darlla-price">
+                    <a class="darlla-btn darlla-btn-line" href="#salon">Price List</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="darlla-band" id="salon">
+            <div class="container">
+                <p>For more than 10 years, we have contributed to the beauty of the world. Our clinic offers more than 40 different procedures from the best specialists. We are recently in our new clinic where we will meet you with a smile and will send you this way.</p>
+            </div>
+        </section>
+
+        <section class="darlla-block" style="padding-top: 28px;">
+            <div class="container">
+                <div class="darlla-collage">
+                    <img src="{{ template_asset('img/clinic/room-1.jpg') }}" alt="">
+                    <div class="darlla-stack">
+                        <img src="{{ template_asset('img/clinic/room-2.jpg') }}" alt="">
+                        <img src="{{ template_asset('img/clinic/room-3.jpg') }}" alt="">
+                    </div>
+                </div>
+                <img src="{{ template_asset('img/clinic/room-4.jpg') }}" alt="" style="width:100%; height:240px; object-fit:cover; margin-top:12px;">
+            </div>
+        </section>
+
+        <section class="darlla-block" id="discounts" style="padding-top: 10px;">
+            <div class="container">
+                <h2>Discounts and Presents</h2>
+                <p class="darlla-lead">We are always ready to surprise you with discounts and gifts.</p>
+                <article class="darlla-offer">
+                    <img src="{{ template_asset('img/clinic/facial.jpg') }}" alt="">
+                    <div>
+                        <h3>15 % Birthday Discount</h3>
+                        <p>Your birthday is the most important day in your life. We give you a discount voucher valid for a week before and a week after your birth date.</p>
+                        <p class="darlla-person">Adriana Lima</p>
+                        <p>I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!</p>
+                    </div>
+                </article>
+                <article class="darlla-offer">
+                    <img src="{{ template_asset('img/clinic/facial.jpg') }}" alt="">
+                    <div>
+                        <h3>15 % Voucher</h3>
+                        <p>Your birthday is the most important day in your life. We give you a discount voucher valid for a week before and a week after your birth date.</p>
+                        <p class="darlla-person">Santa Doe</p>
+                        <p>I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="darlla-block" id="team" style="padding-top: 10px;">
+            <div class="container">
+                <h2>Our beauty specialists</h2>
+                <div class="row gy-4">
+                    <div class="col-md-4 darlla-team">
+                        <img src="{{ template_asset('img/clinic/team-1.jpg') }}" alt="">
+                        <h3>Nard Colev</h3>
+                        <p>Cosmetologist</p>
+                    </div>
+                    <div class="col-md-4 darlla-team">
+                        <img src="{{ template_asset('img/clinic/team-2.jpg') }}" alt="">
+                        <h3>July Gelt</h3>
+                        <p>Cosmetologist</p>
+                    </div>
+                    <div class="col-md-4 darlla-team">
+                        <img src="{{ template_asset('img/clinic/team-3.jpg') }}" alt="">
+                        <h3>Donche Titev</h3>
+                        <p>Dermatologist</p>
+                    </div>
+                </div>
+                <ul class="darlla-list">
+                    <li>choose the right skincare and makeup products that best suit your skin type</li>
+                    <li>develop a regimen that can help you achieve your skin goals</li>
+                    <li>identify signs of skin aging and how to treat them</li>
+                    <li>understand the ingredients found in skincare and makeup products</li>
+                    <li>provide advice on how to properly use skincare and makeup products</li>
+                    <li>give tips on how to keep your skin healthy and looking its best</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="darlla-block" id="clients" style="background:#fafafa;">
+            <div class="container">
+                <h2>What the clients say</h2>
+                <article class="darlla-quote">
+                    <p>I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!</p>
+                    <p class="darlla-person">Adriana Lima</p>
+                </article>
+                <article class="darlla-quote">
+                    <p>I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!</p>
+                    <p class="darlla-person">Santa Doe</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="darlla-book" id="book">
+            <img class="darlla-book-bg" src="{{ template_asset('img/clinic/nails.jpg') }}" alt="">
+            <div class="darlla-book-card">
+                <h2>Book a consultation</h2>
+                <p>Leave your name and picture and we'll call you a few minutes to confirm</p>
+                <form action="#contacts" method="get">
+                    <label class="visually-hidden" for="darlla-name">Name</label>
+                    <input id="darlla-name" name="name" type="text" placeholder="Your Name">
+                    <label class="visually-hidden" for="darlla-phone">Phone</label>
+                    <input id="darlla-phone" name="phone" type="text" placeholder="Your Phone">
+                    <button class="darlla-btn" type="submit">Send</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="darlla-contact" id="contacts">
+            <div class="container">
+                <h2>Contact us:</h2>
+                <p>+12 345 6789</p>
+                <a href="mailto:email@yourwebsite.com">email@yourwebsite.com</a>
+                <a href="#top">www.yourwebsite.com</a>
+                <p>Address: Sofia, Bulgaria Tzar Asen 2, floor 2, office 3</p>
+            </div>
+        </section>
+
+        <section class="darlla-social">
+            <div class="container">
+                <p>We love to place promotions on our social networks. To follow them and know about them follow us.</p>
+                <div class="darlla-social-links">
+                    <a href="https://facebook.com/" aria-label="Facebook">f</a>
+                    <a href="https://instagram.com/" aria-label="Instagram">i</a>
+                    <a href="https://twitter.com/" aria-label="Twitter">t</a>
+                </div>
+            </div>
+        </section>
+
+        <p class="darlla-fine">© All Rights Reserved. Cosmetic beauty Clinic "Darlla"</p>
+    </div>
+
+@endsection
