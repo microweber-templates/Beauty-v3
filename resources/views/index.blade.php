@@ -33,6 +33,7 @@
     .darlla-header {
         background: #fff;
         border-bottom: 1px solid #f3f3f3;
+        position: relative;
     }
     .darlla-bar {
         display: flex;
@@ -41,24 +42,40 @@
         gap: 16px;
         min-height: 78px;
     }
-    .darlla-wordmark {
-        color: #222;
-        font-weight: 700;
-        font-size: 18px;
+    .darlla-logo img {
+        width: 95px;
+        height: 61px;
+        display: block;
     }
     .darlla-nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 8px 22px;
         list-style: none;
         margin: 0;
         padding: 0;
     }
-    .darlla-nav a { color: #333; font-size: 15px; }
-    .darlla-phone { color: #888; font-size: 14px; white-space: nowrap; }
+    .darlla-nav a { color: #333; font-size: 16px; }
+    .darlla-menu {
+        display: none;
+        width: 25px;
+        height: 25px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+    }
+    .darlla-menu span {
+        display: block;
+        height: 2px;
+        width: 18px;
+        background: #222;
+    }
     .darlla-btn {
         display: inline-block;
-        background: #ee5a86;
+        background: #fc768e;
         color: #fff;
         border: 0;
         border-radius: 4px;
@@ -78,9 +95,7 @@
     .darlla-hero p { color: #8a8a8a; max-width: 420px; margin-bottom: 22px; }
     .darlla-hero img {
         width: 100%;
-        max-height: 520px;
-        object-fit: cover;
-        object-position: center top;
+        height: auto;
         display: block;
     }
     .darlla-treat { padding: 28px 0 64px; }
@@ -130,17 +145,26 @@
     .darlla-offer h3 { font-size: 20px; margin-bottom: 8px; }
     .darlla-offer p, .darlla-quote p, .darlla-list { color: #777; line-height: 1.6; }
     .darlla-person { font-weight: 700; margin: 8px 0 0; }
-    .darlla-team { text-align: center; }
-    .darlla-team img {
-        width: 140px;
-        height: 140px;
+    .darlla-team-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 12px;
+    }
+    .darlla-team-row img {
+        width: 150px;
+        height: 150px;
         object-fit: cover;
         border-radius: 999px;
         display: block;
-        margin: 0 auto 12px;
+        background: #fff;
+        border: 10px solid #fff;
     }
-    .darlla-team h3 { font-size: 16px; margin: 0; }
-    .darlla-team p { color: #999; font-size: 13px; }
+    .darlla-team-row img:nth-child(2) {
+        width: 190px;
+        height: 190px;
+    }
     .darlla-list { max-width: 720px; margin: 28px auto 0; }
     .darlla-quote {
         max-width: 760px;
@@ -203,11 +227,26 @@
         padding: 18px 12px;
         font-size: 13px;
     }
-    @media (max-width: 991px) {
-        .darlla-bar, .darlla-offer, .darlla-collage { display: block; }
+    @media (max-width: 1024px) {
+        .darlla-bar { min-height: 89px; }
+        .darlla-menu { display: inline-flex; }
+        .darlla-header nav { display: none; }
+        .darlla-header.is-open nav {
+            display: block;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 89px;
+            background: #fff;
+            border-bottom: 1px solid #f3f3f3;
+            padding: 12px 20px 16px;
+            z-index: 5;
+        }
+        .darlla-header.is-open .darlla-nav { display: flex; flex-direction: column; }
+        .darlla-offer, .darlla-collage { display: block; }
         .darlla-hero h1 { font-size: 30px; }
-        .darlla-nav, .darlla-phone { margin-top: 10px; }
         .darlla-collage img, .darlla-offer { margin-top: 12px; }
+        .darlla-team-row { flex-wrap: wrap; }
     }
 </style>
 @endsection
@@ -217,10 +256,10 @@
     <div class="darlla" id="top">
         <header class="darlla-header">
             <div class="container darlla-bar">
-                <a class="darlla-wordmark" href="#top">Cosmetic beauty Clinic "Darlla"</a>
+                <a class="darlla-logo" href="#top"><img src="{{ template_asset('img/clinic/logo.png') }}" alt="" width="95" height="61"></a>
+                <button class="darlla-menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
                 <nav aria-label="Primary">
                     <ul class="darlla-nav">
-                        <li><a href="#top">Home</a></li>
                         <li><a href="#procedures">Procedures</a></li>
                         <li><a href="#salon">Salon</a></li>
                         <li><a href="#team">Team</a></li>
@@ -228,7 +267,6 @@
                         <li><a href="#contacts">Contacts</a></li>
                     </ul>
                 </nav>
-                <a class="darlla-phone" href="#contacts">+12 345 6789</a>
             </div>
         </header>
 
@@ -346,22 +384,10 @@
         <section class="darlla-block" id="team" style="padding-top: 10px;">
             <div class="container">
                 <h2>Our beauty specialists</h2>
-                <div class="row gy-4">
-                    <div class="col-md-4 darlla-team">
-                        <img src="{{ template_asset('img/clinic/team-1.jpg') }}" alt="">
-                        <h3>Nard Colev</h3>
-                        <p>Cosmetologist</p>
-                    </div>
-                    <div class="col-md-4 darlla-team">
-                        <img src="{{ template_asset('img/clinic/team-2.jpg') }}" alt="">
-                        <h3>July Gelt</h3>
-                        <p>Cosmetologist</p>
-                    </div>
-                    <div class="col-md-4 darlla-team">
-                        <img src="{{ template_asset('img/clinic/team-3.jpg') }}" alt="">
-                        <h3>Donche Titev</h3>
-                        <p>Dermatologist</p>
-                    </div>
+                <div class="darlla-team-row">
+                    <img src="{{ template_asset('img/clinic/team-1.png') }}" alt="">
+                    <img src="{{ template_asset('img/clinic/team-2.png') }}" alt="">
+                    <img src="{{ template_asset('img/clinic/team-3.png') }}" alt="">
                 </div>
                 <ul class="darlla-list">
                     <li>choose the right skincare and makeup products that best suit your skin type</li>
@@ -426,5 +452,12 @@
 
         <p class="darlla-fine">© All Rights Reserved. Cosmetic beauty Clinic "Darlla"</p>
     </div>
+    <script>
+        document.querySelector('.darlla-menu').addEventListener('click', function () {
+            var header = document.querySelector('.darlla-header');
+            var open = header.classList.toggle('is-open');
+            this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    </script>
 
 @endsection
