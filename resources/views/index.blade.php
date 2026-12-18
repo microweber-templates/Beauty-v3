@@ -31,8 +31,8 @@
     }
     .darlla a { text-decoration: none; }
     .darlla-header {
-        background: #fff;
-        border-bottom: 1px solid #f3f3f3;
+        background: rgb(243, 243, 243);
+        border-bottom: 0;
         position: relative;
     }
     .darlla-bar {
@@ -40,7 +40,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        min-height: 78px;
+        min-height: 81px;
     }
     .darlla-logo img {
         width: 95px;
@@ -55,7 +55,7 @@
         margin: 0;
         padding: 0;
     }
-    .darlla-nav a { color: #333; font-size: 16px; }
+    .darlla-nav a { color: rgb(0, 0, 0); font-size: 16px; font-weight: 400; }
     .darlla-menu {
         display: none;
         width: 25px;
@@ -91,8 +91,22 @@
         padding: 10px 28px;
     }
     .darlla-hero { padding: 64px 0 36px; }
-    .darlla-hero h1 { font-size: 40px; line-height: 1.2; margin-bottom: 12px; }
-    .darlla-hero p { color: #8a8a8a; max-width: 420px; margin-bottom: 22px; }
+    .darlla-hero h1 {
+        font-size: 32px;
+        line-height: 1.5;
+        font-weight: 400;
+        color: rgb(0, 0, 0);
+        letter-spacing: 0;
+        margin-bottom: 16px;
+    }
+    .darlla-hero p {
+        color: rgb(0, 0, 0);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        max-width: none;
+        margin-bottom: 22px;
+    }
     .darlla-hero img {
         width: 100%;
         height: auto;
@@ -101,7 +115,7 @@
     .darlla-treat { padding: 28px 0 64px; }
     .darlla-card img {
         width: 100%;
-        height: 190px;
+        height: auto;
         object-fit: cover;
         display: block;
     }
@@ -220,12 +234,24 @@
         justify-content: center;
         font-weight: 700;
     }
-    .darlla-fine {
-        background: #111;
-        color: #ddd;
+    .darlla-foot {
+        background: rgb(255, 255, 255);
+        color: rgb(0, 0, 0);
         text-align: center;
-        padding: 18px 12px;
-        font-size: 13px;
+        padding: 50px 12px 36px;
+    }
+    .darlla-foot img {
+        width: 200px;
+        height: 128px;
+        object-fit: contain;
+        margin: 0 auto 40px;
+        display: block;
+    }
+    .darlla-foot small {
+        display: inline;
+        font-size: 14px;
+        font-weight: 400;
+        color: rgb(0, 0, 0);
     }
     @media (max-width: 1024px) {
         .darlla-bar { min-height: 89px; }
@@ -244,7 +270,7 @@
         }
         .darlla-header.is-open .darlla-nav { display: flex; flex-direction: column; }
         .darlla-offer, .darlla-collage { display: block; }
-        .darlla-hero h1 { font-size: 30px; }
+        .darlla-hero h1 { font-size: 32px; }
         .darlla-collage img, .darlla-offer { margin-top: 12px; }
         .darlla-team-row { flex-wrap: wrap; }
     }
@@ -450,7 +476,10 @@
             </div>
         </section>
 
-        <p class="darlla-fine">© All Rights Reserved. Cosmetic beauty Clinic "Darlla"</p>
+        <footer class="darlla-foot">
+            <img src="{{ template_asset('img/clinic/logo.png') }}" alt="" width="200" height="128">
+            <small>© All Rights Reserved.</small>
+        </footer>
     </div>
     <script>
         document.querySelector('.darlla-menu').addEventListener('click', function () {
