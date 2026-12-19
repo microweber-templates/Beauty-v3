@@ -40,7 +40,12 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
         min-height: 81px;
+        padding: 0 69px 0 36px;
+        box-sizing: border-box;
     }
     .darlla-logo img {
         width: 95px;
@@ -50,12 +55,19 @@
     .darlla-nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 22px;
+        gap: 0;
         list-style: none;
-        margin: 0;
+        margin: 0 0 0 auto;
         padding: 0;
     }
-    .darlla-nav a { color: rgb(0, 0, 0); font-size: 16px; font-weight: 400; }
+    .darlla-nav a {
+        color: rgb(0, 0, 0);
+        font-size: 16px;
+        font-weight: 400;
+        display: inline-block;
+        line-height: 24px;
+        padding: 8px 14px;
+    }
     .darlla-menu {
         display: none;
         width: 25px;
@@ -90,7 +102,10 @@
         border-radius: 999px;
         padding: 10px 28px;
     }
-    .darlla-hero { padding: 64px 0 36px; }
+    .darlla-hero {
+        background: rgb(243, 243, 243);
+        padding: 100px 0 0;
+    }
     .darlla-hero h1 {
         font-size: 32px;
         line-height: 1.5;
@@ -105,7 +120,19 @@
         font-weight: 400;
         line-height: 24px;
         max-width: none;
-        margin-bottom: 22px;
+        margin-bottom: 48px;
+    }
+    .darlla-hero .darlla-btn {
+        width: 196px;
+        height: 44px;
+        padding: 0;
+        box-sizing: border-box;
+        border: 2px solid rgb(252, 118, 142);
+        border-radius: 1px;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 40px;
+        text-align: center;
     }
     .darlla-hero img {
         width: 100%;
@@ -119,7 +146,13 @@
         object-fit: cover;
         display: block;
     }
-    .darlla-card h3 { font-size: 16px; margin: 12px 0 6px; }
+    .darlla-card h3 {
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 48px;
+        color: rgb(0, 0, 0);
+        margin: 12px 0 6px;
+    }
     .darlla-card p { color: #8a8a8a; font-size: 14px; line-height: 1.55; }
     .darlla-price { text-align: center; margin-top: 28px; }
     .darlla-band {
@@ -134,16 +167,33 @@
         font-size: 18px;
         line-height: 1.7;
     }
+    .darlla-ornament {
+        display: block;
+        width: 781px;
+        height: 46px;
+        max-width: 100%;
+        margin: 0 auto 28px;
+    }
     .darlla-collage {
         display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 12px;
+        grid-template-columns: 553px 553px;
+        gap: 8px;
+        width: 1114px;
+        max-width: 100%;
         padding: 28px 0 10px;
     }
-    .darlla-collage img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .darlla-stack { display: grid; gap: 12px; }
+    .darlla-collage img { width: 553px; max-width: 100%; object-fit: cover; display: block; }
+    .darlla-collage .darlla-gal-main { width: 553px; height: 553px; }
+    .darlla-stack { display: grid; gap: 8px; }
+    .darlla-stack img { width: 553px; height: 272px; }
     .darlla-block { padding: 72px 0; }
     .darlla-block h2 { text-align: center; font-size: 32px; margin-bottom: 8px; }
+    #discounts h2 {
+        font-size: 44px;
+        font-weight: 400;
+        line-height: 66px;
+        color: rgb(0, 0, 0);
+    }
     .darlla-lead { text-align: center; color: #8a8a8a; margin-bottom: 28px; }
     .darlla-offer {
         display: grid;
@@ -217,23 +267,40 @@
         padding: 12px 14px;
         margin-bottom: 10px;
     }
-    .darlla-contact { padding: 64px 0 36px; }
-    .darlla-contact h2 { font-size: 28px; margin-bottom: 12px; }
-    .darlla-contact p, .darlla-contact a { color: #555; display: block; margin-bottom: 6px; }
-    .darlla-social { padding-bottom: 48px; }
-    .darlla-social p { color: #666; }
-    .darlla-social-links { display: flex; gap: 10px; margin-top: 12px; }
+    .darlla-contact { padding: 0; background: #fff; }
+    .darlla-contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: stretch;
+    }
+    .darlla-contact-copy { padding: 48px 40px 56px 132px; }
+    .darlla-contact h2 {
+        font-size: 52px;
+        font-weight: 400;
+        line-height: 78px;
+        color: rgb(0, 0, 0);
+        margin: 28px 0 24px;
+    }
+    .darlla-contact p { color: #222; display: block; margin-bottom: 8px; }
+    .darlla-contact a.darlla-mail {
+        color: rgb(252, 118, 142);
+        display: block;
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 8px;
+    }
+    .darlla-social-links { display: flex; gap: 22px; margin-top: 16px; }
     .darlla-social-links a {
-        width: 36px;
-        height: 36px;
-        border-radius: 999px;
-        background: #ee5a86;
-        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 0;
+        background: transparent;
+        color: rgb(252, 118, 142);
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-weight: 700;
     }
+    .darlla-map { width: 100%; height: 100%; min-height: 526px; border: 0; display: block; }
     .darlla-foot {
         background: rgb(255, 255, 255);
         color: rgb(0, 0, 0);
@@ -254,8 +321,16 @@
         color: rgb(0, 0, 0);
     }
     @media (max-width: 1024px) {
-        .darlla-bar { min-height: 89px; }
-        .darlla-menu { display: inline-flex; }
+        .darlla { overflow-x: clip; }
+        .darlla-bar { min-height: 89px; padding: 0 16px 0 8px; }
+        .darlla-menu {
+            display: inline-flex;
+            position: absolute;
+            left: 306px;
+            top: 32px;
+            width: 25px;
+            height: 25px;
+        }
         .darlla-header nav { display: none; }
         .darlla-header.is-open nav {
             display: block;
@@ -269,8 +344,18 @@
             z-index: 5;
         }
         .darlla-header.is-open .darlla-nav { display: flex; flex-direction: column; }
-        .darlla-offer, .darlla-collage { display: block; }
+        .darlla-offer, .darlla-collage, .darlla-stack, .darlla-contact-grid { display: block; }
+        .darlla-hero { padding: 28px 0 16px; }
         .darlla-hero h1 { font-size: 32px; }
+        .darlla-hero p { color: rgb(0, 0, 0); }
+        .darlla-card h3 { font-size: 21.57px; line-height: 32px; font-weight: 400; }
+        #discounts h2 { font-size: 23.14px; line-height: 35px; font-weight: 400; }
+        .darlla-contact h2 { font-size: 24.71px; line-height: 37px; }
+        .darlla-contact-copy { padding: 28px 16px 32px; }
+        .darlla-map { min-height: 280px; height: 320px; }
+        .darlla-collage { width: 100%; padding-top: 12px; }
+        .darlla-collage .darlla-gal-main { width: 100%; height: auto; aspect-ratio: 1; }
+        .darlla-stack img { width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 8px; }
         .darlla-collage img, .darlla-offer { margin-top: 12px; }
         .darlla-team-row { flex-wrap: wrap; }
     }
@@ -281,7 +366,7 @@
 
     <div class="darlla" id="top">
         <header class="darlla-header">
-            <div class="container darlla-bar">
+            <div class="darlla-bar">
                 <a class="darlla-logo" href="#top"><img src="{{ template_asset('img/clinic/logo.png') }}" alt="" width="95" height="61"></a>
                 <button class="darlla-menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
                 <nav aria-label="Primary">
@@ -365,6 +450,7 @@
 
         <section class="darlla-band" id="salon">
             <div class="container">
+                <img class="darlla-ornament" src="{{ template_asset('img/clinic/ornaments.png') }}" alt="" width="781" height="46">
                 <p>For more than 10 years, we have contributed to the beauty of the world. Our clinic offers more than 40 different procedures from the best specialists. We are recently in our new clinic where we will meet you with a smile and will send you this way.</p>
             </div>
         </section>
@@ -372,13 +458,12 @@
         <section class="darlla-block" style="padding-top: 28px;">
             <div class="container">
                 <div class="darlla-collage">
-                    <img src="{{ template_asset('img/clinic/room-1.jpg') }}" alt="">
+                    <img class="darlla-gal-main" src="{{ template_asset('img/content/25090209542868b6bed44f097tn-gallery1-2997356053.webp') }}" alt="" width="553" height="553">
                     <div class="darlla-stack">
-                        <img src="{{ template_asset('img/clinic/room-2.jpg') }}" alt="">
-                        <img src="{{ template_asset('img/clinic/room-3.jpg') }}" alt="">
+                        <img src="{{ template_asset('img/content/25090209543268b6bed87eb15tn-gallery5-1666776931.webp') }}" alt="" width="553" height="272">
+                        <img src="{{ template_asset('img/content/25090209543068b6bed68ad92tn-gallery3-1167643817.webp') }}" alt="" width="553" height="272">
                     </div>
                 </div>
-                <img src="{{ template_asset('img/clinic/room-4.jpg') }}" alt="" style="width:100%; height:240px; object-fit:cover; margin-top:12px;">
             </div>
         </section>
 
@@ -456,23 +541,22 @@
         </section>
 
         <section class="darlla-contact" id="contacts">
-            <div class="container">
-                <h2>Contact us:</h2>
-                <p>+12 345 6789</p>
-                <a href="mailto:email@yourwebsite.com">email@yourwebsite.com</a>
-                <a href="#top">www.yourwebsite.com</a>
-                <p>Address: Sofia, Bulgaria Tzar Asen 2, floor 2, office 3</p>
-            </div>
-        </section>
-
-        <section class="darlla-social">
-            <div class="container">
-                <p>We love to place promotions on our social networks. To follow them and know about them follow us.</p>
-                <div class="darlla-social-links">
-                    <a href="https://facebook.com/" aria-label="Facebook">f</a>
-                    <a href="https://instagram.com/" aria-label="Instagram">i</a>
-                    <a href="https://twitter.com/" aria-label="Twitter">t</a>
+            <div class="darlla-contact-grid">
+                <div class="darlla-contact-copy">
+                    <h2>Contact us:</h2>
+                    <p>+12 345 6789</p>
+                    <a class="darlla-mail" href="mailto:{{ 'email@yourwebsite.com' }}">{{ 'email@yourwebsite.com' }}</a>
+                    <p>www.yourwebsite.com</p>
+                    <p>Address: Sofia, Bulgaria Tzar Asen 2, floor 2, office 3</p>
+                    <p>We love to place promotions on our social networks.</p>
+                    <p>To follow them and know about them follow us.</p>
+                    <div class="darlla-social-links">
+                        <a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M14 8h2.5V4.5H14c-2.2 0-4 1.8-4 4V11H8v3.5h2V20h3.5v-5.5H16L16.8 11H13.5V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+                        <a href="https://twitter.com/" aria-label="Twitter"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5 6.5 10.2 12 5.2 17.5h1.8l3.6-4 3.2 4H19l-5.4-6.4L18.4 6.5h-1.8l-3.2 3.6-2.8-3.6H5z"/></svg></a>
+                        <a href="https://linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M8 10.2H6.2V17H8v-6.8zM7.1 6.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM17.8 17v-3.6c0-1.9-1-2.8-2.4-2.8-1.1 0-1.7.6-2 1.2V10.2H11.6c0 1.3 0 6.8 0 6.8h1.8v-3.8c0-.2 0-.4.1-.6.2-.4.6-.8 1.2-.8.9 0 1.2.6 1.2 1.6V17h1.9z"/></svg></a>
+                    </div>
                 </div>
+                <iframe class="darlla-map" title="Map" src="https://maps.google.com/maps?q=One+Infinite+Loop,+Cupertino,+CA+95014&amp;z=14&amp;output=embed"></iframe>
             </div>
         </section>
 
