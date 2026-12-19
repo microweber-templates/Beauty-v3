@@ -402,7 +402,9 @@
         .darlla-photo .portrait { width: 271px; height: 500px; }
         .darlla-copy { width: 295px; margin-left: 48px; }
         #discounts h5.darlla-slide-title { font-size: 20px; line-height: 30px; }
-        .darlla-arrows { position: static; margin: 20px 0 0 104px; }
+        .darlla-arrows { position: relative; left: auto; top: auto; width: 50px; height: 50px; margin: 20px 0 0 104px; gap: 0; }
+        .darlla-arrows button { position: absolute; left: 0; top: 0; }
+        .darlla-arrows .darlla-next { left: -2px; }
         .darlla-map { min-height: 280px; height: 320px; }
         .darlla-collage { width: 100%; padding-top: 12px; }
         .darlla-collage .darlla-gal-main { width: 100%; height: auto; aspect-ratio: 1; }
@@ -521,18 +523,17 @@
         <section class="darlla-block" id="discounts" style="padding-top: 10px;">
             <div class="container">
                 <h2>Discounts and Presents</h2>
-                <p class="darlla-lead">We are always ready to surprise you with discounts and gifts.</p>
             </div>
             @php
                 $darllaFeel = 'I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!';
                 $darllaBirth = 'Your birthday is the most important day in your life. We give you a discount voucher valid for a week before and a week after your birth date.';
                 $darllaSlides = [
                     ['img' => '4.jpg', 'title' => '15 % Voucher', 'text' => $darllaBirth, 'clone' => true],
-                    ['img' => '1.jpg', 'title' => 'Adriana Lima', 'text' => $darllaFeel, 'clone' => false],
+                    ['img' => 'tn-k4pdapa82x4-1600-3923111738.webp', 'title' => 'Adriana Lima', 'text' => $darllaFeel, 'clone' => false],
                     ['img' => '2.jpg', 'title' => 'Santa Doe', 'text' => $darllaFeel, 'clone' => false],
                     ['img' => '3.jpg', 'title' => '15 % Birthday Discount', 'text' => $darllaBirth, 'clone' => false],
                     ['img' => '4.jpg', 'title' => '15 % Voucher', 'text' => $darllaBirth, 'clone' => false],
-                    ['img' => '1.jpg', 'title' => 'Adriana Lima', 'text' => $darllaFeel, 'clone' => true],
+                    ['img' => 'tn-k4pdapa82x4-1600-3923111738.webp', 'title' => 'Adriana Lima', 'text' => $darllaFeel, 'clone' => true],
                 ];
             @endphp
             <div class="darlla-slider">
