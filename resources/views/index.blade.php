@@ -361,6 +361,29 @@
         font-weight: 400;
         color: rgb(0, 0, 0);
     }
+    .darlla-ig {
+        background: #fff;
+        padding: 72px 20px 64px;
+    }
+    .darlla-ig h2 {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 400;
+        margin: 0 0 36px;
+    }
+    .darlla-ig-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        max-width: 1114px;
+        margin: 0 auto;
+    }
+    .darlla-ig-grid img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        display: block;
+    }
     @media (max-width: 1024px) {
         .darlla { overflow-x: clip; }
         .darlla-bar { min-height: 89px; padding: 0 16px 0 8px; }
@@ -411,6 +434,9 @@
         .darlla-stack img { width: 100%; height: auto; aspect-ratio: 2 / 1; margin-top: 8px; }
         .darlla-collage img, .darlla-offer { margin-top: 12px; }
         .darlla-team-row { flex-wrap: wrap; }
+        .darlla-ig { padding: 40px 16px 32px; }
+        .darlla-ig h2 { font-size: 24px; margin-bottom: 20px; }
+        .darlla-ig-grid { gap: 8px; }
     }
 </style>
 @endsection
@@ -604,6 +630,21 @@
                     <input id="darlla-phone" name="phone" type="text" placeholder="Your Phone">
                     <button class="darlla-btn" type="submit">Send</button>
                 </form>
+            </div>
+        </section>
+
+        <section class="darlla-ig" id="instagram">
+            <h2>Our Instagram</h2>
+            <div class="darlla-ig-grid">
+                <img src="{{ template_asset('img/clinic/facial.jpg') }}" alt="">
+                <img src="{{ template_asset('img/clinic/nails.jpg') }}" alt="">
+                <img src="{{ template_asset('img/clinic/room-1.jpg') }}" alt="">
+                <img src="{{ template_asset('img/clinic/room-2.jpg') }}" alt="">
+                <img src="{{ template_asset('img/clinic/room-3.jpg') }}" alt="">
+                <img src="{{ template_asset('img/content/b2bxkspl5my-1600.jpg') }}" alt="">
+                <img src="{{ template_asset('img/content/0mof-fe0w0a-1600.jpg') }}" alt="">
+                <img src="{{ template_asset('img/content/xwm61tpmlyk-1600.jpg') }}" alt="">
+                <img src="{{ template_asset('img/content/cewgsmd8rvq-1600.jpg') }}" alt="">
             </div>
         </section>
 
