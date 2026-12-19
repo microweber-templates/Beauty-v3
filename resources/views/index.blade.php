@@ -1,6 +1,7 @@
 @extends('templates.base::layouts.master')
 
 @section('head')
+<link rel="stylesheet" href="/vendor/microweber-packages/frontend-assets-libs/mdi/css/materialdesignicons.min.css">
 <style>
     body.Beauty .navigation-holder,
     body.Beauty #footer-layout,
@@ -194,20 +195,40 @@
         line-height: 66px;
         color: rgb(0, 0, 0);
     }
-    .darlla-lead { text-align: center; color: #8a8a8a; margin-bottom: 28px; }
-    .darlla-offer {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 22px;
-        align-items: center;
-        background: #fff;
-        border: 1px solid #f0f0f0;
-        padding: 16px;
-        margin-bottom: 16px;
+    .darlla-lead { text-align: center; color: #8a8a8a; margin-bottom: 48px; }
+    .darlla-slider { position: relative; overflow: hidden; height: 590px; }
+    .darlla-track { display: flex; will-change: transform; }
+    .darlla-slide {
+        flex: 0 0 921px;
+        width: 921px;
+        height: 500px;
+        margin-right: -24px;
+        display: flex;
+        align-items: flex-start;
     }
-    .darlla-offer img { width: 100%; height: 140px; object-fit: cover; display: block; }
-    .darlla-offer h3 { font-size: 20px; margin-bottom: 8px; }
-    .darlla-offer p, .darlla-quote p, .darlla-list { color: #777; line-height: 1.6; }
+    .darlla-photo { position: relative; width: 435px; height: 500px; flex: 0 0 435px; margin-left: 11px; }
+    .darlla-photo .portrait { width: 435px; height: 500px; object-fit: cover; display: block; }
+    .darlla-photo .quote { position: absolute; width: 60px; height: 60px; left: calc(100% - 32px); top: 211px; }
+    .darlla-copy { width: 283px; margin-left: 105px; color: #000; }
+    .darlla-copy p { margin: 0 0 16px; color: #000; font-size: 16px; line-height: 24px; font-weight: 400; }
+    .darlla-copy .stars { width: 85px; height: 17px; display: block; margin: 0 0 24px; }
+    #discounts h5.darlla-slide-title { margin: 0; color: #000; font-size: 24px; line-height: 36px; font-weight: 400; letter-spacing: 0; }
+    .darlla-arrows { position: absolute; left: 186px; top: 529px; display: flex; gap: 18px; }
+    .darlla-arrows button {
+        width: 50px;
+        height: 50px;
+        border: 0;
+        border-radius: 100%;
+        background: rgb(245, 245, 245);
+        color: #000;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .darlla-arrows .mdi { font-size: 30px; line-height: 1; }
+    .darlla-arrows .mdi::before { font-size: 30px; }
+    .darlla-quote p, .darlla-list { color: #777; line-height: 1.6; }
     .darlla-person { font-weight: 700; margin: 8px 0 0; }
     .darlla-team-row {
         display: flex;
@@ -289,16 +310,36 @@
         font-weight: 400;
         margin-bottom: 8px;
     }
-    .darlla-social-links { display: flex; gap: 22px; margin-top: 16px; }
+    .darlla-social-links { display: flex; gap: 21px; margin-top: 16px; padding: 0; list-style: none; }
     .darlla-social-links a {
         width: 40px;
-        height: 40px;
+        height: 23px;
         border-radius: 0;
         background: transparent;
         color: rgb(252, 118, 142);
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        font-size: 40px;
+        line-height: 1;
+    }
+    .darlla-social-links .mdi {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 23px;
+        font-size: 40px;
+        line-height: 23px;
+        color: rgb(252, 118, 142);
+    }
+    .darlla-social-links .mdi::before {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 40px;
+        line-height: 1;
+        color: rgb(252, 118, 142);
     }
     .darlla-map { width: 100%; height: 100%; min-height: 526px; border: 0; display: block; }
     .darlla-foot {
@@ -350,8 +391,18 @@
         .darlla-hero p { color: rgb(0, 0, 0); }
         .darlla-card h3 { font-size: 21.57px; line-height: 32px; font-weight: 400; }
         #discounts h2 { font-size: 23.14px; line-height: 35px; font-weight: 400; }
-        .darlla-contact h2 { font-size: 24.71px; line-height: 37px; }
-        .darlla-contact-copy { padding: 28px 16px 32px; }
+        .darlla-contact h2 { font-size: 24.71px; line-height: 37px; width: 100%; text-align: center; margin-top: 0; }
+        .darlla-contact-copy { padding: 49px 0 40px; text-align: center; }
+        .darlla-contact a.darlla-mail { display: inline; font-family: Jost, sans-serif; font-size: 16px; line-height: 24px; }
+        .darlla-social-links { display: block; text-align: center; }
+        .darlla-social-links a { display: inline-block; margin-right: 16px; vertical-align: top; }
+        .darlla-slider { height: auto; }
+        .darlla-slide { flex-basis: 100%; width: 100%; height: auto; margin-right: 0; flex-direction: column; }
+        .darlla-photo { width: 271px; height: 500px; flex-basis: 500px; margin: 0 0 24px 31px; }
+        .darlla-photo .portrait { width: 271px; height: 500px; }
+        .darlla-copy { width: 295px; margin-left: 48px; }
+        #discounts h5.darlla-slide-title { font-size: 20px; line-height: 30px; }
+        .darlla-arrows { position: static; margin: 20px 0 0 104px; }
         .darlla-map { min-height: 280px; height: 320px; }
         .darlla-collage { width: 100%; padding-top: 12px; }
         .darlla-collage .darlla-gal-main { width: 100%; height: auto; aspect-ratio: 1; }
@@ -471,24 +522,39 @@
             <div class="container">
                 <h2>Discounts and Presents</h2>
                 <p class="darlla-lead">We are always ready to surprise you with discounts and gifts.</p>
-                <article class="darlla-offer">
-                    <img src="{{ template_asset('img/clinic/facial.jpg') }}" alt="">
-                    <div>
-                        <h3>15 % Birthday Discount</h3>
-                        <p>Your birthday is the most important day in your life. We give you a discount voucher valid for a week before and a week after your birth date.</p>
-                        <p class="darlla-person">Adriana Lima</p>
-                        <p>I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!</p>
-                    </div>
-                </article>
-                <article class="darlla-offer">
-                    <img src="{{ template_asset('img/clinic/facial.jpg') }}" alt="">
-                    <div>
-                        <h3>15 % Voucher</h3>
-                        <p>Your birthday is the most important day in your life. We give you a discount voucher valid for a week before and a week after your birth date.</p>
-                        <p class="darlla-person">Santa Doe</p>
-                        <p>I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!</p>
-                    </div>
-                </article>
+            </div>
+            @php
+                $darllaFeel = 'I had a very troubled skin, and when i went for a consultation i was asked to do some procedures with the clinicians. After just 5 visits, the results are fantastic, visible and i feel geat. Thanks!';
+                $darllaBirth = 'Your birthday is the most important day in your life. We give you a discount voucher valid for a week before and a week after your birth date.';
+                $darllaSlides = [
+                    ['img' => '4.jpg', 'title' => '15 % Voucher', 'text' => $darllaBirth, 'clone' => true],
+                    ['img' => '1.jpg', 'title' => 'Adriana Lima', 'text' => $darllaFeel, 'clone' => false],
+                    ['img' => '2.jpg', 'title' => 'Santa Doe', 'text' => $darllaFeel, 'clone' => false],
+                    ['img' => '3.jpg', 'title' => '15 % Birthday Discount', 'text' => $darllaBirth, 'clone' => false],
+                    ['img' => '4.jpg', 'title' => '15 % Voucher', 'text' => $darllaBirth, 'clone' => false],
+                    ['img' => '1.jpg', 'title' => 'Adriana Lima', 'text' => $darllaFeel, 'clone' => true],
+                ];
+            @endphp
+            <div class="darlla-slider">
+                <div class="darlla-track" id="darlla-track">
+                    @foreach ($darllaSlides as $darllaSlide)
+                        <article class="darlla-slide" @if($darllaSlide['clone']) aria-hidden="true" @endif>
+                            <div class="darlla-photo">
+                                <img class="portrait" src="{{ template_asset('img/testimonials/'.$darllaSlide['img']) }}" alt="">
+                                <img class="quote" src="{{ template_asset('img/layouts/action/action-blog-quote.png') }}" alt="">
+                            </div>
+                            <div class="darlla-copy">
+                                <p>{{ $darllaSlide['text'] }}</p>
+                                <img class="stars" src="{{ template_asset('img/layouts/action/action-blog-stars.png') }}" alt="">
+                                <h5 class="darlla-slide-title">{{ $darllaSlide['title'] }}</h5>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+                <div class="darlla-arrows">
+                    <button type="button" class="darlla-prev" aria-label="Previous"><i class="mdi mdi-chevron-left"></i></button>
+                    <button type="button" class="darlla-next" aria-label="Next"><i class="mdi mdi-chevron-right"></i></button>
+                </div>
             </div>
         </section>
 
@@ -551,9 +617,9 @@
                     <p>We love to place promotions on our social networks.</p>
                     <p>To follow them and know about them follow us.</p>
                     <div class="darlla-social-links">
-                        <a href="https://facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M14 8h2.5V4.5H14c-2.2 0-4 1.8-4 4V11H8v3.5h2V20h3.5v-5.5H16L16.8 11H13.5V8.5c0-.3.2-.5.5-.5z"/></svg></a>
-                        <a href="https://twitter.com/" aria-label="Twitter"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M5 6.5 10.2 12 5.2 17.5h1.8l3.6-4 3.2 4H19l-5.4-6.4L18.4 6.5h-1.8l-3.2 3.6-2.8-3.6H5z"/></svg></a>
-                        <a href="https://linkedin.com/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M8 10.2H6.2V17H8v-6.8zM7.1 6.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM17.8 17v-3.6c0-1.9-1-2.8-2.4-2.8-1.1 0-1.7.6-2 1.2V10.2H11.6c0 1.3 0 6.8 0 6.8h1.8v-3.8c0-.2 0-.4.1-.6.2-.4.6-.8 1.2-.8.9 0 1.2.6 1.2 1.6V17h1.9z"/></svg></a>
+                        <a href="https://facebook.com/" aria-label="Facebook"><i class="mdi mdi-facebook mdi-40px"></i></a>
+                        <a href="https://twitter.com/" aria-label="Twitter"><i class="mdi mdi-twitter mdi-40px"></i></a>
+                        <a href="https://linkedin.com/" aria-label="LinkedIn"><i class="mdi mdi-linkedin mdi-40px"></i></a>
                     </div>
                 </div>
                 <iframe class="darlla-map" title="Map" src="https://maps.google.com/maps?q=One+Infinite+Loop,+Cupertino,+CA+95014&amp;z=14&amp;output=embed"></iframe>
@@ -571,6 +637,37 @@
             var open = header.classList.toggle('is-open');
             this.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
+        (function () {
+            var track = document.getElementById('darlla-track');
+            if (!track || track.children.length < 3) return;
+            var index = 1;
+            function place(animate) {
+                var slide = track.children[0];
+                var pitch = slide.offsetWidth + Math.round(parseFloat(getComputedStyle(slide).marginRight) || 0);
+                var narrow = window.matchMedia('(max-width: 1024px)').matches;
+                var offset = narrow ? 0 : Math.round((document.documentElement.clientWidth - 921) / 2);
+                track.style.transition = animate ? 'transform .35s ease' : 'none';
+                track.style.transform = 'translateX(' + (offset - index * pitch) + 'px)';
+            }
+            document.querySelector('.darlla-prev').addEventListener('click', function () {
+                if (index > 0) index -= 1;
+                place(true);
+            });
+            document.querySelector('.darlla-next').addEventListener('click', function () {
+                if (index < track.children.length - 1) index += 1;
+                place(true);
+            });
+            track.addEventListener('transitionend', function (event) {
+                if (event.propertyName !== 'transform') return;
+                var last = track.children.length - 1;
+                if (index === 0) index = last - 1;
+                else if (index === last) index = 1;
+                else return;
+                place(false);
+            });
+            window.addEventListener('resize', function () { place(false); });
+            place(false);
+        })();
     </script>
 
 @endsection
