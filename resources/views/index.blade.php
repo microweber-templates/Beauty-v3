@@ -458,6 +458,7 @@
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 
     <div class="darlla" id="top">
         <header class="darlla-header">
@@ -764,4 +765,5 @@
 })();
 </script>
 
+</div>
 @endsection
