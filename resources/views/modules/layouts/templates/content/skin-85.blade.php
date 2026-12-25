@@ -59,13 +59,13 @@ type: layout
                     <h3 data-mwplaceholder="{{ _e('Enter title here') }}" class="mb-3">The importance of Leadership Conference in 2022</h3>
                     <p data-mwplaceholder="{{ _e('Enter text here') }}">Leadership Event is one-page Bootstrap v5.1.3 CSS layout for your website. Thank you for choosing TemplateMo website where you can instantly download free CSS templates at no cost.</p>
                     <div class="d-flex gap-3 mt-3">
-                        <module type="btn" text="Lean more" button_style="btn-outline-primary"/>
-                        <module type="btn" text="Lean more" button_style="btn-primary"/>
+                        <module type="btn" text="Learn more" button_style="btn-outline-primary"/>
+                        <module type="btn" text="Learn more" button_style="btn-primary"/>
                     </div>
                 </div>
 
                 <div class="col-lg-6 col-12 mt-5 mt-lg-0 allow-select safe-mode">
-                    <h4 data-mwplaceholder="{{ _e('Enter title here') }}">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut dolore</h4>
+                    <h4 data-mwplaceholder="{{ _e('Enter title here') }}">Personalised treatments from a team that takes the time to understand your skin</h4>
                     <div class="avatar-group border-top py-5 mt-5">
                         <img class="img-fluid avatar-image cloneable element p-0" loading="lazy" src="{{ template_asset('img/team/1.jpg') }}" alt=""/>
                         <img class="img-fluid avatar-image avatar-image-left cloneable element p-0" loading="lazy" src="{{ template_asset('img/team/2.jpg') }}" alt=""/>

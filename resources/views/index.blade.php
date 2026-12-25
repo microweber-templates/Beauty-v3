@@ -505,35 +505,35 @@
                     <div class="col-md-4">
                         <article class="darlla-card">
                             <img src="{{ template_asset('img/clinic/treat-2.jpg') }}" alt="">
-                            <h3>Dermal Filler Treatments</h3>
+                            <h3>Hydrating Facials</h3>
                             <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
                         </article>
                     </div>
                     <div class="col-md-4">
                         <article class="darlla-card">
                             <img src="{{ template_asset('img/clinic/treat-3.jpg') }}" alt="">
-                            <h3>Dermal Filler Treatments</h3>
+                            <h3>Chemical Peels</h3>
                             <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
                         </article>
                     </div>
                     <div class="col-md-4">
                         <article class="darlla-card">
                             <img src="{{ template_asset('img/clinic/treat-4.jpg') }}" alt="">
-                            <h3>Dermal Filler Treatments</h3>
+                            <h3>Laser Skin Renewal</h3>
                             <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
                         </article>
                     </div>
                     <div class="col-md-4">
                         <article class="darlla-card">
                             <img src="{{ template_asset('img/clinic/treat-5.jpg') }}" alt="">
-                            <h3>Dermal Filler Treatments</h3>
+                            <h3>Anti-Wrinkle Treatments</h3>
                             <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
                         </article>
                     </div>
                     <div class="col-md-4">
                         <article class="darlla-card">
                             <img src="{{ template_asset('img/clinic/treat-6.jpg') }}" alt="">
-                            <h3>Dermal Filler Treatments</h3>
+                            <h3>Microneedling</h3>
                             <p>Dermal fillers are injectable treatments used to soften wrinkles, add volume, create contours, and restore lost facial structure.</p>
                         </article>
                     </div>
